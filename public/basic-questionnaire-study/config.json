@@ -1,0 +1,144 @@
+{
+    "$schema": "https://raw.githubusercontent.com/revisit-studies/study/main/src/parser/StudyConfigSchema.json",
+    "studyMetadata": {
+        "title": "Test for the questionnaire ",
+        "version": "pilot",
+        "authors": [
+            "Lwenclik"
+        ],
+        "date": "2026-05-26",
+        "description": "TEst for projetc",
+        "organizations": [
+            "LASTIG",
+            "Others"
+        ]
+    },
+    "uiConfig": {
+        "contactEmail": "putyouremail@email.com",
+        "helpTextPath": "basic-questionnaire-study/assets/help.md",
+        "logoPath": "revisitAssets/revisitLogoSquare.svg",
+        "withProgressBar": true,
+        "autoDownloadStudy": false,
+        "withSidebar": true
+    },
+    "components": {
+        "introduction": {
+            "type": "markdown",
+            "path": "basic-questionnaire-study/assets/introduction.md",
+            "response": []
+        },
+        "consent": {
+            "type": "markdown",
+            "path": "basic-questionnaire-study/assets/consent.md",
+            "response": [
+                {
+                "id": "consent-check",
+                "prompt": "Consent form:",
+                "required": true,
+                "type": "checkbox",
+                "location": "belowStimulus",
+                "options": [
+                    { "value": "agreed", "label": "I agree to participate in this study and attest to being of legal age." }
+                ]
+                }
+            ]
+        },
+        "first-question-set": {
+            "type": "questionnaire",
+            "response": [
+                {
+                    "id": "q1-name",
+                    "prompt": "What is your first name?",
+                    "required": true,
+                    "location": "aboveStimulus",
+                    "type": "longText",
+                    "placeholder": "Please enter your first name"
+                },
+                {
+                    "id": "q2-color",
+                    "prompt": "What is your favorite color?",
+                    "required": true,
+                    "location": "aboveStimulus",
+                    "type": "dropdown",
+                    "placeholder": "Please choose your favorite color",
+                    "options": ["Red", "Blue", "My favorite color is not shown here."]
+                }
+            ]
+        },
+        "second-question-set": {
+            "type": "questionnaire",
+            "response": [
+                {
+                    "id": "q3-satisfaction",
+                    "prompt": "Rate your satisfaction with this survey from 1 (not enjoyable) to 5 (very enjoyable).",
+                    "required": true,
+                    "location": "aboveStimulus",
+                    "type": "likert",
+                    "withDontKnow": true,
+                    "leftLabel": "Not Enjoyable",
+                    "rightLabel": "Very Enjoyable",
+                    "numItems": 5
+                }
+            ]
+        },
+        "third-question-set": {
+            "type": "image",
+            "path": "basic-questionnaire-study/assets/fleur-de-lotus-vietnam.jpg",
+            "instruction": "question about image",
+            "style": {
+                "width": "800px"
+                },
+            "nextButtonLocation": "sidebar",
+            "response": [
+                {
+                    "id": "q4-image_1",
+                    "prompt": "First question:",
+                    "location": "sidebar",
+                    "type": "radio",
+                    "options": [
+                    "Yes",
+                    "No"
+                    ]
+                },
+                {
+                    "id": "q5-image_1",
+                    "prompt": "Second question:",
+                    "location": "sidebar",
+                    "type": "radio",
+                    "options": [
+                    "Yes",
+                    "No"
+                    ]
+                }
+            ]
+        },
+        "fourth-question-set": {
+            "type": "markdown",
+            "path": "basic-questionnaire-study/assets/comparaison-images.md",
+            "response": [
+                {
+                    "id": "q4-compare",
+                    "prompt": "Choose image",
+                    "type": "radio",
+                    "location": "sidebar",
+                    "required": true,
+                    "options": [
+                        { "value": "left", "label": "The left one" },
+                        { "value": "right", "label": "The right one" }
+                    ]
+                }
+            ]
+        }
+    },
+    "sequence": {
+        "order": "fixed",
+        "components": [
+            "introduction",
+            "consent",
+            "first-question-set",
+            "second-question-set",
+            "third-question-set",
+            "fourth-question-set"
+        ]
+    }
+}
